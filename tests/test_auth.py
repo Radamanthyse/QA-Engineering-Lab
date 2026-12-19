@@ -16,3 +16,17 @@ def test_password_incorrecta():
 def test_usuario_inexistente():
   resultado = authenticate("desconocido", "demo123", users)
   assert resultado == False
+
+def test_usuario_vacio():
+    resultado = authenticate("", "demo123", users)
+    assert resultado == False
+
+
+def test_password_vacia():
+    resultado = authenticate("franco", "", users)
+    assert resultado == False
+
+
+def test_usuario_mayuscula():
+    resultado = authenticate("Franco", "demo123", users)
+    assert resultado == False
